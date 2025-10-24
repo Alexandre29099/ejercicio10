@@ -1,0 +1,67 @@
+/* aquí le vas a dar un color de fondo y un color al borde */
+:root {
+  --background: rgb(0, 0, 0);
+  --dark: rgb(241, 234, 234);
+}
+
+/* estilo para toda la página */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.contenedor {
+  background: var(--background);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box-liquid {
+  position: relative;
+  background: var(--background);
+  border: 0.25rem solid var(--dark);
+  width: 28rem;
+  height: 37rem;
+  outline: 0;
+  overflow: hidden;
+}
+
+/* GIF centrado */
+.box-liquid::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: url('img.gif') no-repeat center center;
+  background-size: cover; /* ajusta para que el gif llene el cuadro */
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.box-liquid::after {
+  content: "";
+  position: absolute;
+  background: var(--background);
+  height: 200%;
+  width: 200%;
+  bottom: -50%;
+  left: -50%;
+  border-radius: 40%;
+  animation: spin 10s ease-out infinite;
+  z-index: 2;
+}
+
+/* Animación */
+@keyframes spin {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-100%) rotate(-500deg);
+  }
+}
